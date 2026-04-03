@@ -1,4 +1,12 @@
 %{
+/**
+ * @file compil.l
+ * @brief Analyseur lexical pour le compilateur d'algorithmes en pseudo-code 
+ * LaTeX.
+ */
+
+// =============================================================================
+
     #include <string.h>
     #include <stdio.h>
     #include <stdlib.h>
@@ -7,7 +15,10 @@
 
     void yyerror(const char *s);
     void yytext_copy(char **id, const char *s);
+
+// =============================================================================
 %}
+
 
 %option noyywrap
 
@@ -34,15 +45,12 @@
 ")"                     { return RPAREN; }
 ","                     { return COMMA; }
 
-"true"                  { return TRUE; }
-"false"                 { return FALSE; }
-
 "+"                     { return ADD; }
 "-"                     { return SUB; }
 "*"                     { return MUL; }
 "/"                     { return DIV; }
 
-"="                    { return EQ; }
+"="                     { return EQ; }
 "!="                    { return NEQ; }
 "<"                     { return LT; }
 ">"                     { return GT; }
@@ -68,6 +76,8 @@
                             exit(EXIT_FAILURE);
                         }
 %%
+
+// =============================================================================
 
 void yytext_copy(char **id, const char *s) {
   char *copy = malloc(strlen(s) + 1);

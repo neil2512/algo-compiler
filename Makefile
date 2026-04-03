@@ -9,10 +9,10 @@ CC = gcc
 
 # -Wall -Wextra : Alertes maximales
 # -Wpedantic    : Respect strict de la norme ISO C
-# -Iinclude     : Cherche les headers dans le dossier include
+# -I$(INC_DIR)     : Cherche les headers dans le dossier include
 # -I$(GEN_DIR)  : Inclut les fichiers générés par Bison (compil.tab.h)
 # -O3           : Optimisation maximale pour le traitement d'image
-CFLAGS = -Wall -Wextra -Wpedantic -O3 -Iinclude -I$(GEN_DIR)
+CFLAGS = -Wall -Wextra -Wpedantic -O3 -I$(INC_DIR) -I$(GEN_DIR)
 LDFLAGS = 
 # Options spécifiques pour Flex et Bison
 LEXOPTS = --outfile=$(LEX_C) -D_POSIX_SOURCE -DYY_NO_INPUT --nounput
@@ -35,8 +35,13 @@ LEX_C = $(GEN_DIR)/lex.yy.c
 
 # Cible et dépendances ---------------------------------------------------------
 TARGET = $(BIN_DIR)/compil
-OBJS = $(OBJ_DIR)/compil.tab.o $(OBJ_DIR)/lex.yy.o
-
+OBJS = $(OBJ_DIR)/compil.tab.o  \
+	   $(OBJ_DIR)/lex.yy.o \
+       $(OBJ_DIR)/syntree.o \
+	   $(OBJ_DIR)/symtable.o \
+	   $(OBJ_DIR)/emitter.o \
+	   $(OBJ_DIR)/build.o \
+	   
 # Règles -----------------------------------------------------------------------
 
 all: directories $(TARGET)
@@ -50,6 +55,9 @@ $(TARGET): $(OBJS)
 	@$(CC) $(CFLAGS) $(OBJS) -o $(TARGET) $(LDFLAGS)
 
 $(OBJ_DIR)/%.o: $(GEN_DIR)/%.c
+	@$(CC) $(CFLAGS) -c $< -o $@
+
+$(OBJ_DIR)/%.o: $(SRC_DIR)/%.c
 	@$(CC) $(CFLAGS) -c $< -o $@
 
 $(YACC_C) $(YACC_H): $(YACC_SOURCE)
