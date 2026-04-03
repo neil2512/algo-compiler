@@ -309,10 +309,11 @@ void generate_comment(const char *text, int inset) {
         // ERROR: Output file not set
         return;
     }
+    fprintf(output, ";");
     for (int i = 0; i < inset; i++) {
         fprintf(output, "\t");
     }
-    fprintf(output, "; %s\n", text);
+    fprintf(output, "%s\n", text);
 }
 
 void generate_comment_line(const char *text) {
